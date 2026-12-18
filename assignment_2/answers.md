@@ -131,3 +131,111 @@ The overall workflow of an LLM-based chatbot can be explained as follows:
 ## Conclusion
 
 An LLM is only one part of a complete chatbot architecture. A practical LLM-based chatbot combines the frontend, backend, orchestration, prompt engineering, conversation memory, RAG, vector databases, external tools, security guardrails and monitoring. All these components work together to make the chatbot more useful, context-aware, secure and reliable.
+
+---------------------------------------------
+# Assignment 2 – Question 3: Vector Databases and Selection
+
+## 1. What is a Vector Database?
+
+A vector database is a type of database designed to store and search numerical representations of data called embeddings.
+
+Traditional databases generally store structured information such as names, ages, email addresses and other exact values in tables. A vector database stores numerical vectors that represent the semantic meaning of text, images or other data.
+
+These numerical representations are generated using embedding models. Sentences with similar meanings can have similar vector representations, even when they use different words.
+
+For example, the sentences "How can I learn programming?" and "What is the best way to start coding?" may have similar embeddings because they express related meanings.
+
+Unlike traditional keyword-based searches, vector databases can perform similarity searches to find information that is semantically related to a user's query.
+
+Vector databases are commonly used in:
+- Retrieval-Augmented Generation (RAG) applications.
+- AI chatbots.
+- Recommendation systems.
+- Semantic search applications.
+
+## 2. How Does a Vector Database Work?
+
+The general process involves the following steps:
+
+1. **Data Collection:** Collect information from documents, PDFs, FAQs or other sources.
+2. **Text Chunking:** Divide large documents into smaller, meaningful sections.
+3. **Embedding Generation:** Convert each text chunk into a numerical vector using an embedding model.
+4. **Vector Storage:** Store the embeddings along with their original text and relevant metadata in a vector database.
+5. **Query Embedding:** Convert the user's question into an embedding using the same embedding model.
+6. **Similarity Search:** Compare the query embedding with stored vectors to identify the most relevant results.
+7. **Result Retrieval:** Retrieve the relevant text chunks and provide them to the application or LLM.
+
+This approach helps applications retrieve information based on meaning rather than relying only on exact keyword matches.
+
+## 3. Hypothetical Problem
+
+Suppose I am building an AI-powered chatbot for an e-commerce company.
+
+Users may ask questions such as:
+
+- How can I return a damaged product?
+- Where is my refund?
+- What is the warranty period for this phone?
+
+Assume the company has approximately 50,000 documents containing FAQs, return policies, refund information and product manuals.
+
+The chatbot should retrieve the most relevant documents quickly, ideally within one second under the expected workload. It should also support metadata filtering, such as searching only within return-related documents when a user asks about a product return.
+
+For this application, choosing the right vector database is important for retrieval performance, filtering capabilities, scalability and cost.
+
+## 4. Comparison of Vector Database Options
+
+The following are some possible options:
+
+**1. Pinecone**
+
+Pinecone is a managed vector database service. It reduces infrastructure management and provides scalable vector search capabilities. However, its managed-service pricing and cloud dependency may not be ideal for an early-stage project with a limited budget.
+
+**2. Chroma**
+
+Chroma is an open-source vector database that is easy to set up and integrate with Python applications. It is particularly useful for prototypes and smaller RAG applications. For more demanding production requirements, its performance and deployment configuration should be evaluated.
+
+**3. pgvector**
+
+pgvector is a PostgreSQL extension that adds vector storage and similarity search capabilities to PostgreSQL. It is a good option when an application already uses PostgreSQL and wants to manage relational data and vector data together.
+
+**4. Qdrant**
+
+Qdrant is an open-source vector database that supports similarity search, metadata filtering and efficient vector retrieval. It can be self-hosted and also offers managed deployment options.
+
+**5. Milvus**
+
+Milvus is an open-source vector database designed for large-scale vector search applications. It offers powerful capabilities but may require more infrastructure and operational effort.
+
+## 5. My Choice: Qdrant
+
+For the given e-commerce chatbot problem, I would choose Qdrant.
+
+My decision is based on the following reasons:
+
+1. **Suitable for the Data Size:** The application has approximately 50,000 documents. Qdrant is a reasonable choice for this workload without initially introducing the operational complexity of a larger-scale system.
+
+2. **Metadata Filtering:** The chatbot needs to filter documents by categories such as returns, refunds and product types. Qdrant supports metadata filtering, which helps narrow down the relevant search results.
+
+3. **Open Source and Self-Hosting:** Qdrant is open source and can be deployed on a small server initially. This provides more control over infrastructure and costs.
+
+4. **Python Integration:** Qdrant provides Python client support, making it easier to integrate with a Python-based chatbot and RAG pipeline.
+
+5. **Future Scalability:** If the application grows, the deployment can be scaled or moved to a managed cloud environment based on future requirements.
+
+## 6. Why Not the Other Options?
+
+The choice of a vector database depends on the actual application requirements.
+
+- If I need a quick prototype, I would consider Chroma because it is easy to set up.
+- If the application already uses PostgreSQL, I would consider pgvector to avoid managing another database.
+- If I need a fully managed service and want to reduce infrastructure management, I would consider Pinecone.
+- If the application requires very large-scale vector search, I would evaluate Milvus.
+
+However, for the given e-commerce chatbot, Qdrant provides a practical balance of filtering capabilities, performance, flexibility and cost.
+
+## Conclusion
+
+Vector databases are important in modern AI applications because they allow information to be retrieved based on semantic similarity rather than only exact keyword matches.
+
+For the proposed e-commerce chatbot, I would select Qdrant because it provides useful metadata filtering, good Python integration, open-source deployment and flexibility for future scaling. The final performance would still need to be validated through testing with the expected workload.
