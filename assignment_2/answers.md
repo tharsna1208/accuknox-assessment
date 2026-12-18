@@ -13,6 +13,7 @@
 - C – Little or no understanding.
 
 ---------------------------------------------------
+# Assignment 2 – Question 2: Key Architectural Components of an LLM-Based Chatbot
 ## Introduction
 
 An LLM-based chatbot is not simply an application connected to an LLM API. A complete chatbot requires multiple components working together to provide accurate, useful, secure and context-aware responses. The LLM is responsible for generating text, while the surrounding architecture manages user interactions, prompts, memory, external data, tools, security and monitoring.
