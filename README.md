@@ -1,30 +1,51 @@
+
 # AccuKnox Technical Assessment
 
 This repository contains my Python solutions for the AccuKnox technical assessment.
 
-## Assignment 1
+## Assignment 1: Python and Database Tasks
 
-### Task 1: Fetch Book Data from an API and Store in SQLite
+### Task 1: Fetch Book Data from API and Store in SQLite
 - Fetches book information from the Open Library REST API.
 - Extracts book title, author and publication year.
-- Stores the retrieved records in a local SQLite database.
-- Retrieves and displays the stored records.
+- Stores records in a local SQLite database.
+- Retrieves and displays stored records.
 
-**File:** `books_api.py`
+File: `assignment_1/books_api.py`
 
 ### Task 2: Student Scores Analysis and Visualization
 - Fetches student score data from a REST API.
 - Calculates average scores for different subjects.
-- Displays the results using a Matplotlib bar chart.
+- Visualizes the results using a Matplotlib bar chart.
 
-**File:** `student_scores.py`
+Files:
+- `assignment_1/student_scores.py`
+- `assignment_1/student_scores_chart.png`
 
 ### Task 3: Import CSV Data into SQLite
 - Reads user information from a CSV file.
-- Inserts names and email addresses into a SQLite database.
-- Retrieves and displays the stored records.
+- Inserts names and email addresses into SQLite.
+- Retrieves and displays stored records.
 
-**Files:** `csv_import.py`, `data/users.csv`
+Files:
+- `assignment_1/csv_import.py`
+- `assignment_1/data/users.csv`
+
+### Task 4: Most Complex Python Project
+
+**BharatYatraLM**
+
+An AI-powered tourism recommendation project using Python, Transformer models, and retrieval-based techniques.
+
+- [GitHub Repository](https://github.com/tharsna1208/BharatYatraLM)
+- [Training Implementation](https://github.com/tharsna1208/BharatYatraLM/blob/main/train_model_v4.py)
+
+### Task 5: Database Implementation
+
+SQLite implementations developed for this assessment:
+
+- [Books API and SQLite](assignment_1/books_api.py)
+- [CSV to SQLite](assignment_1/csv_import.py)
 
 ## Technologies Used
 - Python
@@ -36,33 +57,29 @@ This repository contains my Python solutions for the AccuKnox technical assessme
 
 ## Installation
 
-Install the required Python libraries:
-
 ```bash
-pip install requests matplotlib
+pip install -r requirements.txt
 ```
 
 ## How to Run
 
-Run the following commands from the repository root directory:
-
 ```bash
-python books_api.py
-python student_scores.py
-python csv_import.py
+python assignment_1/books_api.py
+python assignment_1/student_scores.py
+python assignment_1/csv_import.py
 ```
-
-The SQLite database files are created locally when the scripts run.
 
 ## Repository Structure
 
 ```text
 accuknox-assessment/
-├── data/
-│   └── users.csv
-├── books_api.py
-├── student_scores.py
-├── csv_import.py
-├── student_scores_chart.png
-└── README.md
+├── assignment_1/
+│   ├── data/
+│   │   └── users.csv
+│   ├── books_api.py
+│   ├── csv_import.py
+│   ├── student_scores.py
+│   └── student_scores_chart.png
+├── README.md
+└── requirements.txt
 ```
